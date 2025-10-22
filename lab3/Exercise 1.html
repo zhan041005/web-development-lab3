@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>完善的动态网页</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 20px auto;
+            padding: 0 20px;
+            line-height: 1.6;
+        }
+        h1 {
+            color: #2c3e50;
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 10px;
+        }
+        .content {
+            background-color: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+        .time {
+            color: #7f8c8d;
+            font-style: italic;
+        }
+        button {
+            padding: 8px 16px;
+            background-color: #3498db;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+        button:hover {
+            background-color: #2980b9;
+        }
+    </style>
+</head>
+<body>
+    <script>
+        // 用document.write添加标题和基础内容
+        document.write("<h1>动态内容展示页</h1>");
+        document.write('<div class="content">');
+        document.write("<p>这是通过JavaScript的document.write方法生成的基础内容。</p>");
+        document.write("<p>页面加载时间：<span class='time' id='loadTime'></span></p>");
+        document.write("</div>");
+
+        // 页面加载完成后执行的操作
+        window.onload = function() {
+            // 显示页面加载时间
+            const loadTime = new Date();
+            document.getElementById('loadTime').textContent = loadTime.toLocaleString();
+
+            // 添加交互按钮
+            const btn = document.createElement('button');
+            btn.textContent = "点击添加新内容";
+            btn.onclick = function() {
+                const newPara = document.createElement('p');
+                newPara.textContent = "这是点击按钮后动态添加的新段落 " + new Date().toLocaleTimeString();
+                document.body.appendChild(newPara);
+            };
+            document.body.appendChild(btn);
+        };
+    </script>
+</body>
+</html>

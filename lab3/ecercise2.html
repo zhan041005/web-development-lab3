@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Navigator Object Demo</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 800px; margin: 2rem auto; padding: 0 1rem; }
+        .info-box { background: #f0f7ff; padding: 1.5rem; border-radius: 8px; border-left: 4px solid #2196f3; }
+        h2 { color: #333; }
+        p { line-height: 1.6; }
+    </style>
+</head>
+<body>
+    <h2>浏览器与设备信息</h2>
+    <div class="info-box" id="info"></div>
+
+    <script>
+        // 获取 navigator 对象的属性
+        const userAgent = navigator.userAgent;
+        const platform = navigator.platform;
+        const language = navigator.language;
+
+        // 拼接信息并显示在页面上
+        const infoText = `
+            <p><strong>浏览器标识：</strong>${userAgent}</p>
+            <p><strong>操作系统平台：</strong>${platform}</p>
+            <p><strong>默认语言：</strong>${language}</p>
+        `;
+
+        document.getElementById('info').innerHTML = infoText;
+    </script>
+</body>
+</html>

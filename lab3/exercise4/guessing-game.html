@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Number Guessing Game</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            max-width: 600px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+            text-align: center;
+        }
+        .game-container {
+            background: #f5f5f5;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        #guessInput {
+            padding: 0.5rem;
+            width: 100px;
+            margin: 1rem 0;
+        }
+        button {
+            padding: 0.5rem 1.5rem;
+            background: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            margin-left: 0.5rem;
+        }
+        button:disabled {
+            background: #cccccc;
+            cursor: not-allowed;
+        }
+        .feedback {
+            margin: 1rem 0;
+            padding: 1rem;
+            border-radius: 4px;
+        }
+        .previous {
+            margin: 1rem 0;
+            color: #666;
+        }
+    </style>
+</head>
+<body>
+    <div class="game-container">
+        <h1>Guess the Number!</h1>
+        <p>I'm thinking of a number between 1 and 100.</p>
+        <p>You have 10 turns to guess it.</p>
+        
+        <input type="number" id="guessInput" min="1" max="100" placeholder="Enter guess">
+        <button id="guessButton" onclick="checkGuess()">Guess</button>
+        
+        <div class="feedback" id="feedback"></div>
+        <div class="previous">
+            <p>Previous guesses: <span id="previousGuesses">none</span></p>
+            <p>Turns remaining: <span id="turnsLeft">10</span></p>
+        </div>
+        <button id="restartButton" onclick="startGame()" style="display: none;">Play Again</button>
+    </div>
+
+    <!-- 引入外部随机数生成脚本 -->
+    <script src="randominteger.js"></script>
+    <script>
+        let targetNumber;
+        let remainingTurns;
+        let previousGuesses;
+
+        // 初始化游戏
+        function startGame() {
+            targetNumber = randomInt(); // 使用外部JS的随机数函数
+            remainingTurns = 10;
+            previousGuesses = [];
+            
+            // 更新UI
+            document.getElementById("guessInput").value = "";
+            document.getElementById("feedback").textContent = "";
+            document.getElementById("previousGuesses").textContent = "none";
+            document.getElementById("turnsLeft").textContent = remainingTurns;
+            document.getElementById("guessButton").disabled = false;
+            document.getElementById("restartButton").style.display = "none";
+            document.getElementById("guessInput").disabled = false;
+        }
+
+        // 检查猜测结果
+        function checkGuess() {
+            const guessInput = document.getElementById("guessInput");
+            const userGuess = parseInt(guessInput.value);
+            
+            // 验证输入
+            if (isNaN(userGuess) || userGuess < 1 || userGuess > 100) {
+                document.getElementById("feedback").textContent = "Please enter a valid number between 1 and 100!";
+                document.getElementById("feedback").style.background = "#ffeeee";
+                return;
+            }
+
+            // 记录猜测
+            previousGuesses.push(userGuess);
+            remainingTurns--;
+
+            // 更新UI显示
+            document.getElementById("previousGuesses").textContent = previousGuesses.join(", ");
+            document.getElementById("turnsLeft").textContent = remainingTurns;
+            guessInput.value = "";
+
+            // 判断游戏状态
+            const feedbackElement = document.getElementById("feedback");
+            if (userGuess === targetNumber) {
+                // 猜对了
+                feedbackElement.textContent = `Congratulations! You guessed the number in ${10 - remainingTurns} turns!`;
+                feedbackElement.style.background = "#eaffea";
+                endGame();
+            } else if (remainingTurns === 0) {
+                // 用完次数
+                feedbackElement.textContent = `Game over! The number was ${targetNumber}.`;
+                feedbackElement.style.background = "#ffeeee";
+                endGame();
+            } else {
+                // 猜错了
+                if (userGuess < targetNumber) {
+                    feedbackElement.textContent = "Too low! Try a higher number.";
+                } else {
+                    feedbackElement.textContent = "Too high! Try a lower number.";
+                }
+                feedbackElement.style.background = "#fff3cd";
+            }
+        }
+
+        // 结束游戏
+        function endGame() {
+            document.getElementById("guessButton").disabled = true;
+            document.getElementById("guessInput").disabled = true;
+            document.getElementById("restartButton").style.display = "inline-block";
+        }
+
+        // 启动游戏
+        startGame();
+    </script>
+</body>
+</html>

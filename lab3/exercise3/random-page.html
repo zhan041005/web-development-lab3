@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Random Integer Demo</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 2rem; text-align: center; }
+        .result { color: #2c3e50; font-size: 1.2rem; margin-top: 1rem; }
+    </style>
+</head>
+<body>
+    <h1>随机整数生成器（1-100）</h1>
+    <button onclick="showRandomNumber()">生成随机数</button>
+    <div class="result" id="randomResult"></div>
+
+    <!-- 引入外部JavaScript文件 -->
+    <script src="randominteger.js"></script>
+
+    <!-- 页面内脚本，调用外部JS中的函数 -->
+    <script>
+        function showRandomNumber() {
+            // 调用外部JS中的 randomInt() 函数
+            const randomNumber = randomInt();
+            // 将结果显示在页面上
+            document.getElementById("randomResult").textContent = 
+                `生成的随机整数：${randomNumber}`;
+        }
+    </script>
+</body>
+</html>
